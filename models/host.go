@@ -22,8 +22,8 @@ const (
 	HostEnvironmentDev     HostEnvironment = "dev"
 )
 
-// Host is a managed server. IP and OS carry explicit db tags because column
-// name inference would otherwise turn them into i_p and o_s.
+// Host 表示一台纳管服务器。IP 和 OS 显式声明了 db tag，否则列名推断会把它们
+// 变成 i_p 和 o_s。
 type Host struct {
 	model.Model
 

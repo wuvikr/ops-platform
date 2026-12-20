@@ -170,7 +170,7 @@ func TestHostFactoryStatesApplyOfflineAndProd(t *testing.T) {
 func TestHostFactoryGeneratesDistinctHostnamesAndIPs(t *testing.T) {
 	client := tests.New(t)
 
-	// More than one /24 so the shared IP pool has to move on to a new range.
+	// 超过一个 /24 网段，让共享的 IP 池必须切换到下一个网段。
 	hosts := client.CreateMany(260, factories.Host)
 
 	seenHostnames := make(map[string]bool, len(hosts))

@@ -29,8 +29,8 @@ func HostProd(_ *factory.Faker, host *models.Host) {
 	host.Environment = models.HostEnvironmentProd
 }
 
-// hostIP spreads 1..762 across the three RFC 5737 documentation /24 ranges so
-// each host gets a valid, distinct IPv4 address.
+// hostIP 把 1..762 分散到 RFC 5737 的三个文档用 /24 网段，让每台主机都拿到
+// 一个合法且互不重复的 IPv4 地址。
 func hostIP(n int) string {
 	prefixes := [...]string{"192.0.2", "198.51.100", "203.0.113"}
 
