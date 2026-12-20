@@ -11,4 +11,15 @@
         'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
     --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+
+    /* 浅色后台配色：画布、面板、选中态、文字、分隔线与主操作色。 */
+    --color-canvas: #f5f7f8;
+    --color-surface: #ffffff;
+    --color-surface-selected: #e7f3f1;
+    --color-ink: #202a32;
+    --color-ink-muted: #546371;
+    --color-line: #d8dfe5;
+    --color-accent: #11685f;
+    --color-accent-strong: #0d564f;
+    --color-on-accent: #ffffff;
 }
