@@ -8,6 +8,13 @@ import (
 	"go.laravel.com/auth"
 )
 
+type UserRole string
+
+const (
+	RoleAdmin  UserRole = "admin"
+	RoleViewer UserRole = "viewer"
+)
+
 type User struct {
 	ID              int64      `json:"id"`
 	Name            string     `json:"name"`
@@ -15,8 +22,10 @@ type User struct {
 	EmailVerifiedAt *time.Time `json:"email_verified_at"`
 	Password        string     `json:"-"`
 	RememberToken   *string    `json:"-"`
-	CreatedAt       time.Time  `json:"created_at"`
-	UpdatedAt       time.Time  `json:"updated_at"`
+	// Role 留空时由数据库默认值填充为 viewer；db:",default" 让 Create 省略零值列。
+	Role      UserRole  `json:"role" db:",default"`
+	CreatedAt time.Time `json:"created_at"`
+	UpdatedAt time.Time `json:"updated_at"`
 }
 
 var _ auth.Authenticatable = User{}
